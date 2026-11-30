@@ -221,7 +221,7 @@ function shimStorageCallback(done: VideoCacheStoreCallback) {
 
 function getVastXml(bid) {
   // Digiteka overwrite
-  return bid.vastXml ? wrapVastXml(bid) : wrapURI(bid.vastUrl, bid.vastImpUrl);
+  return bid.vastXml ? wrapVastXml(bid) : insertVastTrackers(getBidVastTrackers(bid), wrapURI(bid.vastUrl));
 };
 
 /**
